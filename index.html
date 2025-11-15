@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio | Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-logo">
+        <h2><span>Rohit Portfolio</span></h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="home">
+    <div class="intro">
+      <h1>Hey, I'm <span>Rohit</span></h1>
+      <p class="typing" data-text="Creative Front-end Developer"></p>
+      <p class="subtitle">
+        I craft beautiful, responsive, and interactive web experiences using modern technologies. Let's build something amazing together.
+      </p>
+      <div class="home-buttons">
+        <a href="projects.html" class="btn">View Projects</a>
+        <a href="contact.html" class="btn btn-outline">Hire Me</a>
+      </div>
+    </div>
+    <div class="profile-circle">
+      <div class="inner-circle">
+        <!-- Insert your photo in CSS background -->
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Typewriter effect for home section
+    document.addEventListener('DOMContentLoaded', () => {
+      const typingEl = document.querySelector('.typing');
+      const text = typingEl.getAttribute('data-text');
+      let index = 0;
+      
+      function typeChar() {
+        if (index < text.length) {
+          typingEl.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeChar, 80);
+        }
+      }
+      
+      typeChar();
+    });
+  </script>
+

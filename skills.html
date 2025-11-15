@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo-circle">
+        <img src="your-image.jpg" alt="Profile Image" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html" class="active">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="skills">
+    <div class="skills-header">
+      <h2>My Skills</h2>
+      <p>Focused on building modern, accessible web experiences. Here are a few of the tools and technologies I use regularly.</p>
+    </div>
+    <div class="skills-container">
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>HTML</h3>
+          <span class="skill-level">95%</span>
+        </div>
+        <p class="skill-desc">Semantic markup, accessibility, forms and SEO-friendly structure.</p>
+        <div class="progress-bar" data-percent="95"><span style="width: 0%"></span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>CSS</h3>
+          <span class="skill-level">90%</span>
+        </div>
+        <p class="skill-desc">Responsive layouts, Flexbox/Grid, animations, and modern component styling.</p>
+        <div class="progress-bar" data-percent="90"><span style="width: 0%"></span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>JavaScript</h3>
+          <span class="skill-level">80%</span>
+        </div>
+        <p class="skill-desc">DOM manipulation, fetch/AJAX, ES6+ patterns, and small interactive components.</p>
+        <div class="progress-bar" data-percent="80"><span style="width: 0%"></span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>React</h3>
+          <span class="skill-level">75%</span>
+        </div>
+        <p class="skill-desc">Component-driven UI, hooks, and basic state management for small apps.</p>
+        <div class="progress-bar" data-percent="75"><span style="width: 0%"></span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Git</h3>
+          <span class="skill-level">85%</span>
+        </div>
+        <p class="skill-desc">Branching, merging, and collaboration workflows with Git and GitHub.</p>
+        <div class="progress-bar" data-percent="85"><span style="width: 0%"></span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Deployment</h3>
+          <span class="skill-level">70%</span>
+        </div>
+        <p class="skill-desc">Simple deployments via FTP, Netlify, and basic CI/CD practices.</p>
+        <div class="progress-bar" data-percent="70"><span style="width: 0%"></span></div>
+      </div>
+    </div>
+    <div class="skills-cta">
+      <p>Want to see these in action? <a href="projects.html">Check my projects</a> or <a href="contact.html">contact me</a>.</p>
+    </div>
+    <script>
+      // Animate progress bars on load
+      document.addEventListener('DOMContentLoaded', () => {
+        const bars = document.querySelectorAll('.progress-bar');
+        bars.forEach(bar => {
+          const span = bar.querySelector('span');
+          const percent = bar.getAttribute('data-percent') || '0';
+          setTimeout(() => { span.style.width = percent + '%'; }, 200);
+        });
+      });
+    </script>
+  </section>
+</body>
+</html>

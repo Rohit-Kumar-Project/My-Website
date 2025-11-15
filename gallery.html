@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:1000px; }
+    .gallery-item { cursor:pointer; overflow:hidden; border-radius:8px; }
+    .gallery-item img { width:100%; height:160px; object-fit:cover; display:block; }
+    @media (max-width:900px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:600px){ .gallery-grid{grid-template-columns:1fr;} .gallery-item img{height:220px;} }
+    /* Lightbox */
+    .lightbox { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.85); z-index:9999; }
+    .lightbox img{ max-width:90%; max-height:86%; border-radius:6px }
+    .lightbox .caption{ color:#dfeee9; margin-top:8px; text-align:center }
+    .lightbox.show{ display:flex }
+    .lightbox .nav{ position:absolute; top:50%; transform:translateY(-50%); font-size:2rem; color:#fff; padding:10px; cursor:pointer }
+    .lightbox .prev{ left:20px } .lightbox .next{ right:20px }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="nav-logo"><h2>My<span>Portfolio</span></h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="projects" style="text-align:left;">
+  <div class="projects-header">
+    <h2>Photo Gallery</h2>
+    <p>Click an image to open the lightbox. Use left/right arrows to navigate.</p>
+  </div>
+
+  <div class="gallery-grid" id="grid">
+    <!-- images appended here -->
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" tabindex="0">
+  <div class="nav prev" id="prev">‹</div>
+  <div class="nav next" id="next">›</div>
+  <div style="text-align:center">
+    <img id="lbimg" src="" alt="">
+    <div class="caption" id="caption"></div>
+  </div>
+</div>
+
+<script>
+  const images = [
+    {src:'https://picsum.photos/id/1015/800/600', caption:'Mountain view'},
+    {src:'https://picsum.photos/id/1025/800/600', caption:'Puppy portrait'},
+    {src:'https://picsum.photos/id/1035/800/600', caption:'City skyline'},
+    {src:'https://picsum.photos/id/1045/800/600', caption:'Forest path'},
+    {src:'https://picsum.photos/id/1055/800/600', caption:'Beach sunset'},
+    {src:'https://picsum.photos/id/1065/800/600', caption:'Desert dunes'}
+  ];
+
+  const grid = document.getElementById('grid');
+  images.forEach((img, idx) => {
+    const el = document.createElement('div'); el.className='gallery-item';
+    el.innerHTML = `<img data-idx="${idx}" src="${img.src}" alt="${img.caption}">`;
+    grid.appendChild(el);
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lbimg = document.getElementById('lbimg');
+  const caption = document.getElementById('caption');
+  let current = 0;
+
+  function openAt(i){ current = (i+images.length) % images.length; lbimg.src = images[current].src; caption.textContent = images[current].caption; lightbox.classList.add('show'); lightbox.focus(); }
+  function closeLB(){ lightbox.classList.remove('show'); }
+  function next(){ openAt(current+1); }
+  function prev(){ openAt(current-1); }
+
+  grid.addEventListener('click', (e) => { const idx = e.target.getAttribute('data-idx'); if(idx!==null){ openAt(Number(idx)); } });
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLB(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('show')) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'Escape') closeLB();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .todo-app { max-width:700px; }
+    .todo-input { display:flex; gap:8px; margin-top:10px; }
+    .todo-list { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+    .todo-item { padding:10px; border-radius:8px; background:rgba(255,255,255,0.02); display:flex; align-items:center; gap:8px; }
+    .todo-item.done { opacity:0.6; text-decoration:line-through; }
+    .icon-btn { background:transparent;border:0;color:#00ffc6;cursor:pointer;padding:6px;border-radius:6px }
+    .icon-btn:hover { background:rgba(0,255,198,0.04) }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="nav-logo"><h2>My<span>Portfolio</span></h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="projects" style="text-align:left;">
+  <div class="projects-header">
+    <h2>Todo App</h2>
+    <p>A small todo app that saves your tasks in the browser using <code>localStorage</code>.</p>
+  </div>
+
+  <div class="project-body todo-app">
+    <div>
+      <input id="newTask" type="text" placeholder="Add a new task" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff;width:65%;">
+      <div class="todo-input">
+        <button id="addBtn" class="btn">Add</button>
+        <button id="clearBtn" class="btn btn-outline">Clear All</button>
+      </div>
+    </div>
+
+    <div class="todo-list" id="list"></div>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'todo-tasks-rohit';
+  const listEl = document.getElementById('list');
+
+  function loadTasks(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }
+
+  function saveTasks(tasks){ localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+  function render(){
+    const tasks = loadTasks();
+    listEl.innerHTML = '';
+    tasks.forEach((t, idx) => {
+      const item = document.createElement('div');
+      item.className = 'todo-item' + (t.done ? ' done' : '');
+      item.innerHTML = `
+        <input type="checkbox" ${t.done ? 'checked' : ''} data-idx="${idx}">
+        <div style="flex:1">${escapeHtml(t.text)}</div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" data-edit="${idx}">Edit</button>
+          <button class="icon-btn" data-del="${idx}">Delete</button>
+        </div>
+      `;
+      listEl.appendChild(item);
+    });
+  }
+
+  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const v = document.getElementById('newTask').value.trim();
+    if(!v) return;
+    const tasks = loadTasks();
+    tasks.push({ text: v, done: false });
+    saveTasks(tasks);
+    document.getElementById('newTask').value = '';
+    render();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if(!confirm('Clear all tasks?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    render();
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const idx = e.target.getAttribute('data-idx');
+    const edit = e.target.getAttribute('data-edit');
+    const del = e.target.getAttribute('data-del');
+    const tasks = loadTasks();
+    if (idx !== null){
+      tasks[idx].done = e.target.checked;
+      saveTasks(tasks); render();
+    } else if (edit !== null){
+      const i = Number(edit);
+      const newText = prompt('Edit task', tasks[i].text);
+      if (newText !== null){ tasks[i].text = newText.trim(); saveTasks(tasks); render(); }
+    } else if (del !== null){
+      const i = Number(del);
+      if (confirm('Delete this task?')){ tasks.splice(i,1); saveTasks(tasks); render(); }
+    }
+  });
+
+  // initial render
+  render();
+</script>
+</body>
+</html>

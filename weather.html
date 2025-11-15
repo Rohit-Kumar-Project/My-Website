@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="nav-logo"><h2>My<span>Portfolio</span></h2></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="projects" style="text-align:left;">
+  <div class="projects-header">
+    <h2>Weather App</h2>
+    <p>Search any city to get the current weather (no API key required).</p>
+  </div>
+
+  <div class="project-body" style="max-width:700px;">
+    <label for="city">City name</label>
+    <input id="city" type="text" placeholder="e.g. New Delhi" style="margin-top:6px;padding:8px;width:100%;max-width:380px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff;">
+    <div style="margin-top:10px;display:flex;gap:8px;">
+      <button id="searchBtn" class="btn">Search</button>
+      <button id="currentBtn" class="btn btn-outline">Use My Location</button>
+    </div>
+
+    <div id="result" style="margin-top:18px;color:#d9f7f5;">
+      <!-- results appear here -->
+    </div>
+  </div>
+</section>
+
+<script>
+  async function fetchGeo(city) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Geocoding failed');
+    const data = await res.json();
+    return (data.results && data.results[0]) || null;
+  }
+
+  async function fetchWeather(lat, lon) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Weather fetch failed');
+    return await res.json();
+  }
+
+  function showMessage(html) {
+    document.getElementById('result').innerHTML = html;
+  }
+
+  document.getElementById('searchBtn').addEventListener('click', async () => {
+    const city = document.getElementById('city').value.trim();
+    if (!city) { showMessage('<p>Please enter a city name.</p>'); return; }
+    showMessage('<p>Searching…</p>');
+    try {
+      const geo = await fetchGeo(city);
+      if (!geo) { showMessage(`<p>No results for "${city}".</p>`); return; }
+      const weather = await fetchWeather(geo.latitude, geo.longitude);
+      const cw = weather.current_weather;
+      showMessage(`<h3>${geo.name}, ${geo.country}</h3>
+        <p>Temperature: <strong>${cw.temperature} °C</strong></p>
+        <p>Wind speed: <strong>${cw.windspeed} m/s</strong></p>
+        <p>Wind direction: <strong>${cw.winddirection}°</strong></p>
+        <p>Weather code: <strong>${cw.weathercode}</strong></p>
+        <p style="color:#cfeee6;font-size:0.95rem;">Data from Open-Meteo</p>
+      `);
+    } catch (err) {
+      showMessage('<p>Unable to fetch weather. Try again later.</p>');
+      console.error(err);
+    }
+  });
+
+  document.getElementById('currentBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) { showMessage('<p>Geolocation not supported.</p>'); return; }
+    showMessage('<p>Getting location…</p>');
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const weather = await fetchWeather(lat, lon);
+        const cw = weather.current_weather;
+        showMessage(`<h3>Your Location</h3>
+          <p>Temperature: <strong>${cw.temperature} °C</strong></p>
+          <p>Wind speed: <strong>${cw.windspeed} m/s</strong></p>
+          <p>Weather code: <strong>${cw.weathercode}</strong></p>
+          <p style="color:#cfeee6;font-size:0.95rem;">Data from Open-Meteo</p>
+        `);
+      } catch (err) { showMessage('<p>Unable to fetch weather for your location.</p>'); console.error(err); }
+    }, (err) => { showMessage('<p>Location permission denied or unavailable.</p>'); });
+  });
+</script>
+</body>
+</html>

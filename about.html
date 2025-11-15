@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="nav-logo">
+      <h2>My<span>Portfolio</span></h2>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="about">
+  <h2 class="typewrite" data-text='Hey, I’m Rohit'></h2>
+  <div class="about-details">
+    <p>
+      I’m a web developer passionate about crafting visually stunning, high-performance websites.
+      My expertise lies in front-end design, animations, and user-centered experiences.
+    </p>
+    <p>
+      I build responsive, accessible sites using HTML, CSS, and JavaScript. I enjoy
+      turning concepts into interactive user experiences and learning new web technologies.
+    </p>
+    <h3>Skills</h3>
+    <ul>
+      <li>HTML &amp; CSS — Responsive layouts</li>
+      <li>JavaScript (ES6+) — DOM, Fetch API</li>
+      <li>Basic React and component-driven UI</li>
+      <li>Version control with Git, simple deployments</li>
+    </ul>
+    <p>
+      Want to collaborate or see my work? <a href="projects.html">View my projects</a>
+      or <a href="contact.html">get in touch</a>.
+    </p>
+    <p><strong>Name:</strong> Rohit</p>
+  </div>
+</section>
+
+<script>
+  // Typewriter effect for About
+  const typewrite = document.querySelector(".typewrite");
+  const text = typewrite.getAttribute("data-text");
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      typewrite.textContent += text.charAt(i);
+      i++;
+      setTimeout(typing, 100);
+    }
+  }
+  typing();
+</script>
+</body>
+</html>
